@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>365 Cafe & Bistro – Meet. Greet. Eat.</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Black+Ops+One&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+:root {
+  --yellow: #f5e90a;
+  --yellow-dark: #d4c800;
+  --black: #0d0d0d;
+  --dark: #141414;
+  --card: #1a1a1a;
+  --text: #f0f0f0;
+  --muted: #888;
+  --border: rgba(245,233,10,0.2);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body {
+  font-family:'Nunito',sans-serif;
+  background:var(--black);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--yellow);border-radius:3px;}
+
+/* ── NAV ── */
+nav {
+  position:sticky;top:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;
+  background:rgba(13,13,13,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:2px solid var(--yellow);
+  height:64px;
+}
+
+.nav-logo {
+  font-family:'Black Ops One',cursive;
+  font-size:1.6rem;
+  color:var(--yellow);
+  text-decoration:none;
+  letter-spacing:0.05em;
+}
+
+.nav-logo span {color:#fff;}
+
+.nav-links{list-style:none;display:flex;gap:2rem;}
+.nav-links a{
+  font-family:'Nunito',sans-serif;
+  font-weight:700;font-size:0.72rem;
+  letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;
+  transition:color .25s;
+}
+.nav-links a:hover{color:var(--yellow);}
+
+.nav-cta{
+  background:var(--yellow);color:var(--black);
+  padding:.45rem 1.2rem;border-radius:4px;
+  font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;transition:background .25s;
+}
+.nav-cta:hover{background:var(--yellow-dark);}
+
+.hamburger{display:none;font-size:1.4rem;color:var(--yellow);cursor:pointer;}
+
+/* ── HERO ── */
+.hero {
+  min-height:calc(100vh - 64px);
+  display:flex;align-items:center;
+  padding:4rem 5%;
+  position:relative;overflow:hidden;
+  background: #0d0d0d;
+}
+
+/* Deep cafe atmosphere layers */
+.hero::after {
+  content:'';
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 55% 70% at 80% 50%, rgba(245,233,10,0.08) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(245,100,10,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 30% at 50% 10%, rgba(245,233,10,0.04) 0%, transparent 50%);
+  pointer-events:none;z-index:0;
+}
+
+/* Animated dotted grid */
+.hero::before {
+  content:'';
+  position:absolute;inset:0;
+  background-image: radial-gradient(circle, rgba(245,233,10,0.18) 1px, transparent 1px);
+  background-size:40px 40px;
+  animation:gridDrift 30s linear infinite;
+  opacity:0.6;
+  z-index:0;
+}
+
+@keyframes gridDrift{
+  0%{background-position:0 0;}
+  100%{background-position:40px 40px;}
+}
+
+/* ── Floating food items ── */
+.food-float {
+  position:absolute;
+  font-size:2.8rem;
+  opacity:0;
+  pointer-events:none;
+  z-index:0;
+  filter: drop-shadow(0 0 12px rgba(245,233,10,0.35));
+  animation: floatUp linear infinite;
+  user-select:none;
+}
+
+@keyframes floatUp {
+  0%   { opacity:0; transform: translateY(0) rotate(0deg) scale(0.7); }
+  10%  { opacity:0.85; }
+  85%  { opacity:0.7; }
+  100% { opacity:0; transform: translateY(-100vh) rotate(25deg) scale(1.1); }
+}
+
+/* ── Right side food showcase ── */
+.hero-showcase {
+  position:absolute;
+  right:4%;top:50%;
+  transform:translateY(-50%);
+  z-index:1;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1rem;
+  width:340px;
+}
+
+@media(max-width:1000px){ .hero-showcase{display:none;} }
+
+.food-card {
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(245,233,10,0.2);
+  border-radius:12px;
+  padding:1rem;
+  text-align:center;
+  backdrop-filter:blur(8px);
+  animation: cardPop 0.6s ease both;
+  transition:transform .3s, border-color .3s, background .3s;
+}
+
+.food-card:hover {
+  transform:translateY(-4px) scale(1.04);
+  border-color:var(--yellow);
+  background:rgba(245,233,10,0.06);
+}
+
+.food-card .fc-emoji { font-size:2.6rem; display:block; margin-bottom:.4rem; }
+.food-card .fc-name {
+  font-size:.62rem;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;color:rgba(255,255,255,0.7);
+}
+.food-card .fc-price {
+  font-family:'Bebas Neue',cursive;
+  font-size:1rem;color:var(--yellow);letter-spacing:.05em;
+}
+
+/* Stagger animation */
+.food-card:nth-child(1){animation-delay:.1s;}
+.food-card:nth-child(2){animation-delay:.2s;}
+.food-card:nth-child(3){animation-delay:.3s;}
+.food-card:nth-child(4){animation-delay:.4s;}
+.food-card:nth-child(5){animation-delay:.5s;}
+.food-card:nth-child(6){animation-delay:.6s;}
+
+@keyframes cardPop {
+  from{opacity:0;transform:translateY(20px) scale(0.9);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+
+/* Scrolling marquee banner */
+.hero-marquee-wrap {
+  position:absolute;
+  bottom:0;left:0;right:0;
+  background:var(--yellow);
+  overflow:hidden;
+  height:36px;
+  display:flex;align-items:center;
+  z-index:2;
+}
+
+.hero-marquee {
+  display:flex;gap:0;
+  animation: marqueeScroll 18s linear infinite;
+  white-space:nowrap;
+}
+
+.hero-marquee span {
+  font-family:'Bebas Neue',cursive;
+  font-size:1rem;letter-spacing:.15em;
+  color:var(--black);
+  padding:0 1.5rem;
+}
+
+.hero-marquee span.dot {
+  color:rgba(0,0,0,0.3);
+  padding:0;
+}
+
+@keyframes marqueeScroll {
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+
+.hero-inner{position:relative;z-index:1;max-width:700px;}
+
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:rgba(245,233,10,0.12);border:1px solid var(--border);
+  padding:.3rem .9rem;border-radius:2px;
+  font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--yellow);font-weight:700;
+  margin-bottom:1.6rem;
+}
+
+.hero h1 {
+  font-family:'Bebas Neue',cursive;
+  font-size:clamp(4rem,9vw,9rem);
+  line-height:.95;
+  letter-spacing:.03em;
+  color:#fff;
+  margin-bottom:1rem;
+}
+
+.hero h1 span{
+  color:var(--yellow);
+  display:block;
+}
+
+.hero-sub{
+  font-size:1.1rem;color:var(--muted);font-weight:400;
+  line-height:1.7;margin-bottom:2.2rem;max-width:500px;
+}
+
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;}
+
+.btn-y{
+  background:var(--yellow);color:var(--black);
+  padding:.75rem 2rem;border-radius:4px;
+  font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:transform .2s,background .2s;
+  display:inline-block;
+}
+.btn-y:hover{background:var(--yellow-dark);transform:translateY(-2px);}
+
+.btn-ghost{
+  background:transparent;color:#fff;
+  padding:.75rem 2rem;border:2px solid rgba(255,255,255,0.2);
+  border-radius:4px;font-weight:700;font-size:.8rem;
+  letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;transition:all .2s;display:inline-block;
+}
+.btn-ghost:hover{border-color:var(--yellow);color:var(--yellow);}
+
+/* Hero info strip */
+.hero-strip {
+  display:flex;gap:2.5rem;margin-top:3rem;
+  padding-top:2rem;border-top:1px solid var(--border);
+  flex-wrap:wrap;
+}
+
+.hero-strip-item{display:flex;align-items:center;gap:.6rem;}
+.hero-strip-item i{color:var(--yellow);font-size:.9rem;}
+.hero-strip-item span{font-size:.78rem;color:var(--muted);font-weight:600;}
+
+/* ── SECTION HEADER ── */
+.sec-head{text-align:center;margin-bottom:3rem;}
+.sec-eyebrow{
+  font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--yellow);font-weight:700;display:block;margin-bottom:.7rem;
+}
+.sec-title{
+  font-family:'Bebas Neue',cursive;
+  font-size:clamp(2.4rem,5vw,4.2rem);
+  letter-spacing:.05em;color:#fff;
+  line-height:1;
+}
+
+/* ── CATEGORY PILLS ── */
+.cat-nav{
+  display:flex;gap:.7rem;flex-wrap:wrap;
+  justify-content:center;margin-bottom:3rem;
+}
+
+.cat-pill{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  padding:.45rem 1.2rem;border-radius:50px;
+  font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);cursor:pointer;transition:all .25s;
+  white-space:nowrap;
+}
+.cat-pill:hover,.cat-pill.active{
+  background:var(--yellow);color:var(--black);border-color:var(--yellow);
+}
+
+/* ── MENU SECTION ── */
+.menu-section{padding:5rem 5%;background:var(--black);}
+
+/* ── CATEGORY BLOCK ── */
+.cat-block{
+  margin-bottom:4rem;
+  display:none;
+}
+.cat-block.visible{display:block;}
+
+.cat-block-title{
+  font-family:'Bebas Neue',cursive;
+  font-size:2rem;letter-spacing:.1em;
+  color:var(--yellow);
+  border-left:4px solid var(--yellow);
+  padding-left:1rem;margin-bottom:1.5rem;
+}
+
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:1px;
+  border:1px solid var(--border);
+  border-radius:8px;overflow:hidden;
+}
+
+.menu-item{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  padding:1rem 1.2rem;
+  background:var(--card);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  transition:background .2s;
+  gap:1rem;
+}
+.menu-item:hover{background:#222;}
+
+.item-name{
+  font-weight:700;font-size:.88rem;color:#fff;
+  line-height:1.3;
+}
+.item-desc{
+  font-size:.73rem;color:var(--muted);margin-top:.2rem;line-height:1.4;
+}
+.item-price{
+  font-family:'Bebas Neue',cursive;
+  font-size:1.1rem;letter-spacing:.05em;
+  color:var(--yellow);white-space:nowrap;flex-shrink:0;
+}
+
+/* Two-column menu for simple items */
+.menu-grid-2col{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1px;
+  border:1px solid var(--border);
+  border-radius:8px;overflow:hidden;
+}
+
+.menu-note{
+  font-size:.72rem;color:var(--muted);
+  margin-top:.8rem;padding-left:.5rem;
+  border-left:2px solid var(--yellow);
+}
+
+/* ── MAP ── */
+.map-section {
+  padding:5rem 5% 0;
+  background:var(--dark);
+}
+
+.map-header {
+  text-align:center;
+  margin-bottom:2.5rem;
+}
+
+.map-address {
+  font-size:.88rem;color:var(--muted);margin-top:.8rem;
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+}
+.map-address i{color:var(--yellow);}
+
+.map-wrap {
+  position:relative;
+  height:480px;
+  border-radius:16px 16px 0 0;
+  overflow:hidden;
+  border:2px solid var(--border);
+  border-bottom:none;
+}
+
+.map-wrap iframe {
+  width:100%;height:100%;
+  filter:invert(90%) hue-rotate(180deg) saturate(0.6) brightness(0.85);
+}
+
+.map-overlay-card {
+  position:absolute;
+  top:1.5rem;right:1.5rem;
+  background:rgba(13,13,13,0.94);
+  backdrop-filter:blur(12px);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:1.4rem 1.6rem;
+  min-width:230px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.5);
+}
+
+.moc-logo {
+  font-family:'Black Ops One',cursive;
+  font-size:1.2rem;color:var(--yellow);
+  margin-bottom:1rem;
+  padding-bottom:.8rem;
+  border-bottom:1px solid var(--border);
+}
+.moc-logo span{color:#fff;}
+
+.moc-row {
+  display:flex;align-items:flex-start;gap:.6rem;
+  margin-bottom:.6rem;font-size:.78rem;color:var(--muted);
+}
+.moc-row i{color:var(--yellow);margin-top:.15rem;flex-shrink:0;}
+.moc-row a{color:var(--yellow);text-decoration:none;}
+.moc-row a:hover{text-decoration:underline;}
+
+.moc-btn {
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  background:var(--yellow);color:var(--black);
+  padding:.6rem 1rem;border-radius:6px;
+  font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;margin-top:1rem;
+  transition:background .25s;
+}
+.moc-btn:hover{background:var(--yellow-dark);}
+
+/* ── ABOUT ── */
+.about-section{
+  padding:5rem 5%;
+  background:var(--dark);
+  position:relative;overflow:hidden;
+}
+
+.about-section::before{
+  content:'365';
+  position:absolute;right:-2%;top:50%;transform:translateY(-50%);
+  font-family:'Bebas Neue',cursive;
+  font-size:30vw;color:rgba(245,233,10,0.03);
+  line-height:1;pointer-events:none;
+}
+
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:center;max-width:1100px;margin:0 auto;
+  position:relative;z-index:1;
+}
+
+.about-text .sec-eyebrow{text-align:left;}
+.about-text .sec-title{text-align:left;margin-bottom:1.5rem;}
+
+.about-text p{
+  color:var(--muted);font-size:1rem;line-height:1.8;margin-bottom:1rem;
+}
+
+.about-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;
+  margin-top:2.5rem;
+}
+.stat-box{
+  background:rgba(245,233,10,0.06);
+  border:1px solid var(--border);
+  border-radius:6px;padding:1.2rem;text-align:center;
+}
+.stat-box strong{
+  font-family:'Bebas Neue',cursive;
+  font-size:2.2rem;color:var(--yellow);display:block;
+}
+.stat-box span{font-size:.68rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;}
+
+.about-right{
+  display:grid;grid-template-columns:1fr 1fr;gap:1rem;
+}
+
+.info-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:1.5rem;
+}
+.info-card i{font-size:1.5rem;color:var(--yellow);margin-bottom:.8rem;display:block;}
+.info-card h4{font-size:.85rem;font-weight:800;color:#fff;margin-bottom:.4rem;letter-spacing:.05em;}
+.info-card p{font-size:.78rem;color:var(--muted);line-height:1.6;}
+.info-card a{color:var(--yellow);text-decoration:none;}
+.info-card a:hover{text-decoration:underline;}
+
+/* Full-width address card */
+.info-card.full{grid-column:1/-1;}
+
+/* ── CONTACT ── */
+.contact-section{
+  padding:5rem 5%;background:var(--yellow);
+}
+.contact-section .sec-eyebrow{color:rgba(0,0,0,0.5);}
+.contact-section .sec-title{color:var(--black);}
+
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:3rem;
+  max-width:900px;margin:0 auto;
+}
+
+.contact-form{
+  display:flex;flex-direction:column;gap:.8rem;
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select{
+  background:rgba(0,0,0,0.12);
+  border:2px solid rgba(0,0,0,0.15);
+  border-radius:6px;padding:.8rem 1rem;
+  color:var(--black);font-family:'Nunito',sans-serif;
+  font-size:.9rem;font-weight:600;outline:none;
+  transition:border-color .2s;
+  width:100%;
+}
+.contact-form input::placeholder,
+.contact-form textarea::placeholder{color:rgba(0,0,0,0.4);}
+.contact-form input:focus,
+.contact-form textarea:focus{border-color:var(--black);}
+.contact-form select option{color:var(--black);background:#fff;}
+
+.btn-black{
+  background:var(--black);color:var(--yellow);
+  padding:.8rem;border:none;border-radius:6px;
+  font-family:'Nunito',sans-serif;font-weight:800;
+  font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;
+  cursor:pointer;transition:opacity .2s;
+}
+.btn-black:hover{opacity:.85;}
+
+.contact-info{display:flex;flex-direction:column;gap:1.2rem;}
+.ci-row{display:flex;gap:1rem;align-items:flex-start;}
+.ci-row i{font-size:1.2rem;color:var(--black);margin-top:.1rem;flex-shrink:0;}
+.ci-row div h4{font-size:.85rem;font-weight:800;color:var(--black);margin-bottom:.2rem;}
+.ci-row div p,.ci-row div a{font-size:.88rem;color:rgba(0,0,0,0.7);line-height:1.5;text-decoration:none;}
+.ci-row div a:hover{text-decoration:underline;}
+
+/* ── FOOTER ── */
+footer{
+  background:#060606;
+  padding:2rem 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:2px solid var(--yellow);
+  flex-wrap:wrap;gap:1rem;
+}
+
+.footer-logo{
+  font-family:'Black Ops One',cursive;
+  font-size:1.3rem;color:var(--yellow);
+}
+.footer-logo span{color:#fff;}
+
+footer p{font-size:.7rem;color:var(--muted);}
+
+.social-links{display:flex;gap:.8rem;}
+.social-links a{
+  width:2.2rem;height:2.2rem;
+  border:1px solid rgba(255,255,255,0.1);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);font-size:.85rem;
+  transition:all .25s;
+}
+.social-links a:hover{background:var(--yellow);color:var(--black);border-color:var(--yellow);}
+
+/* ── Toast ── */
+.toast{
+  position:fixed;bottom:2rem;right:2rem;z-index:999;
+  background:#fff;color:var(--black);
+  padding:.9rem 1.5rem;border-radius:6px;border-left:4px solid var(--yellow);
+  font-weight:700;font-size:.82rem;
+  box-shadow:0 10px 40px rgba(0,0,0,0.5);
+  transform:translateX(120%);opacity:0;transition:all .4s;
+  display:flex;align-items:center;gap:.6rem;
+}
+.toast.show{transform:translateX(0);opacity:1;}
+.toast i{color:var(--yellow);}
+
+/* ── Scroll reveal ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.vis{opacity:1;transform:none;}
+
+/* ── MOBILE ── */
+@media(max-width:900px){
+  .about-grid,.contact-grid{grid-template-columns:1fr;}
+  .about-right{order:-1;}
+  .nav-links,.nav-cta-wrap{display:none;}
+  .nav-links.open{
+    display:flex;flex-direction:column;
+    position:absolute;top:64px;left:0;right:0;
+    background:var(--black);border-bottom:2px solid var(--yellow);
+    padding:1rem 5%;gap:.5rem;
+  }
+  .hamburger{display:block;}
+  .menu-grid-2col{grid-template-columns:1fr;}
+  .hero-strip{gap:1.2rem;}
+}
+
+@media(max-width:600px){
+  .about-right{grid-template-columns:1fr;}
+  .about-stats{grid-template-columns:1fr 1fr;}
+  footer{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo"><span>365</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:1rem;" class="nav-cta-wrap">
+    <a href="tel:08879135264" class="nav-cta"><i class="fas fa-phone"></i> Call Us</a>
+  </div>
+  <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+
+  <!-- Right food showcase grid -->
+  <div class="hero-showcase">
+    <div class="food-card"><span class="fc-emoji">🍕</span><div class="fc-name">Pizza</div><div class="fc-price">from ₹175</div></div>
+    <div class="food-card"><span class="fc-emoji">🥪</span><div class="fc-name">Sandwich</div><div class="fc-price">from ₹60</div></div>
+    <div class="food-card"><span class="fc-emoji">🍔</span><div class="fc-name">Burger</div><div class="fc-price">from ₹80</div></div>
+    <div class="food-card"><span class="fc-emoji">🎂</span><div class="fc-name">Cakes</div><div class="fc-price">from ₹300</div></div>
+    <div class="food-card"><span class="fc-emoji">🥤</span><div class="fc-name">Shakes</div><div class="fc-price">from ₹125</div></div>
+    <div class="food-card"><span class="fc-emoji">🥟</span><div class="fc-name">Momos</div><div class="fc-price">from ₹150</div></div>
+  </div>
+
+  <!-- Scrolling marquee at bottom -->
+  <div class="hero-marquee-wrap">
+    <div class="hero-marquee">
+      <span>🍕 Pizza</span><span class="dot">✦</span>
+      <span>🥪 Sandwich</span><span class="dot">✦</span>
+      <span>🍔 Burger</span><span class="dot">✦</span>
+      <span>🥟 Momos</span><span class="dot">✦</span>
+      <span>🎂 Cakes</span><span class="dot">✦</span>
+      <span>🍜 Maggi</span><span class="dot">✦</span>
+      <span>🌯 Frankie</span><span class="dot">✦</span>
+      <span>🍟 Fries</span><span class="dot">✦</span>
+      <span>☕ Beverages</span><span class="dot">✦</span>
+      <span>🥞 Pancake</span><span class="dot">✦</span>
+      <span>🍝 Pasta</span><span class="dot">✦</span>
+      <span>🍹 Mocktails</span><span class="dot">✦</span>
+      <span>🍕 Pizza</span><span class="dot">✦</span>
+      <span>🥪 Sandwich</span><span class="dot">✦</span>
+      <span>🍔 Burger</span><span class="dot">✦</span>
+      <span>🥟 Momos</span><span class="dot">✦</span>
+      <span>🎂 Cakes</span><span class="dot">✦</span>
+      <span>🍜 Maggi</span><span class="dot">✦</span>
+      <span>🌯 Frankie</span><span class="dot">✦</span>
+      <span>🍟 Fries</span><span class="dot">✦</span>
+      <span>☕ Beverages</span><span class="dot">✦</span>
+      <span>🥞 Pancake</span><span class="dot">✦</span>
+      <span>🍝 Pasta</span><span class="dot">✦</span>
+      <span>🍹 Mocktails</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-tag"><i class="fas fa-star"></i> Bhayandar's Favourite Café</div>
+    <h1><span>365</span>Cafe<br>&amp; Bistro</h1>
+    <p class="hero-sub">Sandwiches · Pizza · Burgers · Cakes · Momos · Shakes &amp; more. Your go-to spot to Meet, Greet &amp; Eat — every single day of the year.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-y">Explore Full Menu</a>
+      <a href="#contact" class="btn-ghost">Order / Reserve</a>
+    </div>
+    <div class="hero-strip">
+      <div class="hero-strip-item"><i class="fas fa-map-marker-alt"></i><span>Bhayandar West, Mumbai</span></div>
+      <div class="hero-strip-item"><i class="fas fa-phone"></i><span>08879135264</span></div>
+      <div class="hero-strip-item"><i class="fas fa-utensils"></i><span>100% Veg</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu-section">
+  <div class="sec-head">
+    <span class="sec-eyebrow">What we serve</span>
+    <h2 class="sec-title">Our Full Menu</h2>
+  </div>
+
+  <!-- Category Pills -->
+  <div class="cat-nav" id="catNav">
+    <button class="cat-pill active" data-cat="all">All</button>
+    <button class="cat-pill" data-cat="sandwich">🥪 Sandwich</button>
+    <button class="cat-pill" data-cat="pizza">🍕 Pizza</button>
+    <button class="cat-pill" data-cat="burger">🍔 Burger</button>
+    <button class="cat-pill" data-cat="frankie">🌯 Frankie</button>
+    <button class="cat-pill" data-cat="maggi">🍜 Maggi</button>
+    <button class="cat-pill" data-cat="pasta">🍝 Pasta</button>
+    <button class="cat-pill" data-cat="momos">🥟 Momos</button>
+    <button class="cat-pill" data-cat="garlic">🧄 Garlic Bread</button>
+    <button class="cat-pill" data-cat="fries">🍟 Fries</button>
+    <button class="cat-pill" data-cat="cakes">🎂 Cakes</button>
+    <button class="cat-pill" data-cat="desserts">🧁 Desserts</button>
+    <button class="cat-pill" data-cat="beverages">☕ Beverages</button>
+    <button class="cat-pill" data-cat="snacks">🍿 Snacks</button>
+  </div>
+
+  <!-- SANDWICH -->
+  <div class="cat-block visible reveal" data-cat="sandwich">
+    <h3 class="cat-block-title">🥪 Sandwich (White Bread)</h3>
+    <div class="menu-grid-2col">
+      <div class="menu-item"><div><div class="item-name">Aloo Slice</div></div><div class="item-price">₹60</div></div>
+      <div class="menu-item"><div><div class="item-name">Aloo Slice Grilled</div></div><div class="item-price">₹70</div></div>
+      <div class="menu-item"><div><div class="item-name">Veg Sandwich Plain</div></div><div class="item-price">₹70</div></div>
+      <div class="menu-item"><div><div class="item-name">Mayo Corn Sandwich</div></div><div class="item-price">₹100</div></div>
+      <div class="menu-item"><div><div class="item-name">Veg Sandwich Grill</div></div><div class="item-price">₹100</div></div>
+      <div class="menu-item"><div><div class="item-name">Veg Cheese Toast</div></div><div class="item-price">₹110</div></div>
+      <div class="menu-item"><div><div class="item-name">Peri Peri Veg Cheese Sandwich</div></div><div class="item-price">₹125</div></div>
+      <div class="menu-item"><div><div class="item-name">Peri Peri Paneer Sandwich</div></div><div class="item-price">₹115</div></div>
+      <div class="menu-item"><div><div class="item-name">Paneer Cheese Toast Sandwich</div></div><div class="item-price">₹125</div></div>
+      <div class="menu-item"><div><div class="item-name">Chocolate Sandwich</div></div><div class="item-price">₹135</div></div>
+      <div class="menu-item"><div><div class="item-name">Paneer Bhurji Sandwich</div></div><div class="item-price">₹135</div></div>
+      <div class="menu-item"><div><div class="item-name">Cheese Chilli Grill Sandwich</div></div><div class="item-price">₹135</div></div>
+      <div class="menu-item"><div><div class="item-name">Mushroom Sandwich</div></div><div class="item-price">₹150</div></div>
+      <div class="menu-item"><div><div class="item-name">Mushroom Cheese Toast Sandwich</div></div><div class="item-price">₹160</div></div>
+      <div class="menu-item"><div><div class="item-name">Cheese Mayo Grill Sandwich</div></div><div class="item-price">₹160</div></div>
+      <div class="menu-item"><div><div class="item-name">Mumbai Style Veg Grill Sandwich</div></div><div class="item-price">₹160</div></div>
+      <div class="menu-item"><div><div class="item-name">Veg Club Sandwich</div></div><div class="item-price">₹160</div></div>
+      <div class="menu-item"><div><div class="item-name">Pizza Sandwich</div></div><div class="item-price">₹170</div></div>
+      <div class="menu-item"><div><div class="item-name">Melting Veg Cheese Grill Sandwich</div></div><div class="item-price">₹175</div></div>
+      <div class="menu-item"><div><div class="item-name">Desi Style Indian Pasta Sandwich</div></div><div class="item-price">₹175</div></div>
+      <div class="menu-item"><div><div class="item-name">Melting Veg Club Sandwich</div></div><div class="item-price">₹175</div></div>
+      <div class="menu-item"><div><div class="item-name">Bread Pizza</div></div><div class="item-price">₹185</div></div>
+      <div class="menu-item"><div><div class="item-name">Mumbai Style Melting Grill Sandwich</div></div><div class="item-price">₹200</div></div>
+      <div class="menu-item"><div><div class="item-name">365 Club Sandwich (5 Layers)</div></div><div class="item-price">₹300</div></div>
+      <div class="menu-item"><div><div class="item-name">Bahubali Mountain Sandwich (7 Layers)</div></div><div class="item-price">₹350</div></div>
+      <div class="menu-item"><div><div class="item-name">365 Special Sandwich</div></div><div class="item-price">₹400</div></div>
+    </div>
+    <p class="menu-note">Extra Cheese ₹30 · Cheese Dip ₹30</p>
+
+    <h3 class="cat-block-title" style="margin-top:2rem;">🍫 Dessert Sandwich</h3>
+    <div class="menu-grid-2col">
+      <div class="menu-item"><div><div class="item-name">Bread Butter</div></div><div class="item-price">₹30</div></div>
+      <div class="menu-item"><div><div class="item-name">Mixed Fruit Bread Jam</div></div><div class="item-price">₹35</div></div>
+      <div class="menu-item"><div><div class="item-name">Bread Jam Sandwich</div></div><div class="item-price">₹50</div></div>
+      <div class="menu-item"><div><div class="item-name">Jam Cheese Grill Sandwich</div></div><div class="item-price">₹75</div></div>
+      <div class="menu-item"><div><div class="item-name">Chocolate Sandwich</div></div><div class="item-price">₹100</div></div>
+      <div class="menu-item"><div><div class="item-name">Chocolate Cheese Sandwich</div></div><div class="item-price">₹125</div></div>
+      <div class="menu-item"><div><div class="item-name">Fresh Fruit Sandwich</div></div><div class="item-price">₹150</div></div>
+    </div>
+  </div>
+
+  <!-- FRANKIE -->
+  <div class="cat-block visible reveal" data-cat="frankie">
+    <h3 class="cat-block-title">🌯 Frankie</h3>
+    <div class="menu-grid-2col">
+      <div class="menu-item"><div><div class="item-name">Veg Frankie</div></div><div class="item-price">₹60</div></div>
+      <div class="menu-item"><div><div class="item-name">Schezwan Frankie</div></div><div class="item-price">₹75</div></div>
+      <div class="menu-item"><div><div class="item-name">Peri Peri Veg Frankie</div></div><div class="item-price">₹80</div></div>
+      <div class="menu-item"><div><div class="item-name">Veg Cheese Frankie</div></div><div class="item-price">₹90</div></div>
+      <div class="menu-item"><div><div class="item-name">Rajma Frankie</div></div><div class="item-price">₹90</div></div>
+      <div class="menu-item"><div><div class="item-name">Schezwan Cheese Frankie</div></div><div class="item-price">₹100</div></div>
+      <div class="menu-item"><div><div class="item-name">Pav Bhaji Frankie</div></div><div class="item-price">₹100</div></div>
+      <div class="menu-item"><div><div class="item-name">Tandoori Mayo Paneer Frankie</div></div><div class="item-price">₹110</div></div>
+      <div class="menu-item"><div><div class="item-name">Paneer Bhurji Frankie</div></div><div class="item-price">₹125</div></div>
+      <div class="menu-item"><div><div class="item-name">Noodle Frankie</div></div><div class="item-price">₹135</div></div>
+      <div class="menu-item"><div><div class="item-name">Paneer Tikka Frankie</div></div><div class="item-price">₹150</div></div>
+    </div>
+    <p class="menu-note">Extra Cheese ₹30</p>
+  </div>
+
+  <!-- PIZZA -->
+  <div class="cat-block visible reveal" data-cat="pizza">
+    <h3 class="cat-block-title">🍕 Pizza</h3>
+    <div class="menu-grid">
+      <div class="menu-item"><div><div class="item-name">Margherita Pizza (Cheese Pizza)</div></div><div class="item-price">₹175</div></div>
+      <div class="menu-item"><div><div class="item-name">Onion Pizza</div></div><div class="item-price">₹185</div></div>
+      <div class="menu-item"><div><div class="item-name">Peri Peri Fries Pizza</div></div><div class="item-price">₹200</div></div>
+      <div class="menu-item"><div><div class="item-name">Golden Corn Pizza<div class="item-desc">Tomato Sauce, Chilli Flakes, Cheese, Sweet Corn</div></div></div><div class="item-price">₹200</div></div>
+      <div class="menu-item"><div><div class="item-name">Double Cheese Margherita (2 Layer Cheese)</div></div><div class="item-price">₹200</div></div>
+      <div class="menu-item"><div><div class="item-name">Pepper Pizza<div class="item-desc">Bellpepper, Capsicum, Jalapeno, Red Paprika</div></div></div><div class="item-price">₹200</div></div>
+      <div class="menu-item"><div><div class="item-name">Chocolate Pizza</div></div><div class="item-price">₹225</div></div>
+      <div class="menu-item"><div><div class="item-name">3C (Cheese, Corn, Capsicum)</div></div><div class="item-price">₹230</div></div>
+      <div class="menu-item"><div><div class="item-name">Street Style Pizza</div></div><div class="item-price">₹250</div></div>
+      <div class="menu-item"><div><div class="item-name">Paneer Tikka Pizza</div></div><div class="item-price">₹250</div></div>
+      <div class="menu-item"><div><div class="item-name">Paneer Bhurji Pizza</div></div><div class="item-price">₹260</div></div>
+      <div class="menu-item"><div><div class="item-name">Peri Peri Paneer Pizza with French Fries</div></div><div class="item-price">₹260</div></div>
+      <div class="menu-item"><div><div class="item-name">Vegetable Loaded Pizza<div class="item-desc">Baby Corn, Onion, Capsicum, Tomato, Mushroom, Spinach, Garlic Sauce</div></div></div><div class="item-price">₹270</div></div>
+      <div class="menu-item"><div><div class="item-name">Make Your Own Pizza<div class="item-desc">Peppers, Onion, Corn, Mushroom, Olives, Baby Corn, Sweet Corn, Capsicum, Spinach — Any 5 Toppings</div></div></div><div class="item-price">₹315</div></div>
+      <div class="menu-item"><div><div class="item-name">365 Cheese Burst Pizza</div></div><div class="item-price">₹425</div></div>
+    </div>
+    <p class="menu-note">Extra Cheese ₹30</p>
+  </div>
+
+  <!-- BURGER -->
+  <div class="cat-block visible reveal" data-cat="burger">
+    <h3 class="cat-block-title">🍔 Burger</h3>
+    <div class="menu-grid-2col">
+      <div class="menu-item"><div><div class="item-name">Aloo Tikki Burger</div></div><div class="item-price">₹80</div></div>
+      <div class="menu-item"><div><div class="item-name">Pav Bhaji Burger</div></div><div class="item-price">₹85</div></div>
+      <div class="menu-item"><div><div class="item-name">Grilled Aloo Tikki Burger</div></div><div class="item-price">₹90</div></div>
+      <div class="menu-item"><div><div class="item-name">Aloo Tikki Burger with Mustard Sauce<div class="item-desc">Available in All Sauce</div></div></div><div class="item-price">₹85</div></div>
+      <div class="menu-item"><div><div class="item-name">Aloo Tikki Burger with Cheese</div></div><div class="item-price">₹100</div></div>
+      <div class="menu-item"><div><div class="item-name">Veg Burger</div></div><div class="item-price">₹110</div></div>
+      <div class="menu-item"><div><div class="item-name">Paneer Bhurji Burger</div></div><div class="item-price">₹120</div></div>
+      <div class="menu-item"><div><div class="item-name">365 Jumbo Burger</div></div><div class="item-price">₹135</div></div>
+      <div class="menu-item"><div><div class="item-name">Mexican Burger with Cheese</div></div><div class="item-price">₹150</div></div>
+      <div class="menu-item"><div><div class="item-name">Paneer Tikka Burger</div></div><div class="item-price">₹160</div></div>
+      <div class="menu-item"><div><div class="item-name">Crunchy Cheese Burger</div></div><div class="item-price">₹185</div></div>
+    </div>
+    <p class="menu-note">Extra Cheese ₹15</p>
+  </div>
+
+  <!-- MAGGI -->
+  <div class="cat-block visible reveal" data-cat="maggi">
+    <h3 class="cat-block-title">🍜 Maggi</h3>
+    <div class="menu-grid-2col">
+      <div class="menu-item"><div><div class="item-name">Plain Maggi</div></div><div class="item-price">₹60</div></div>
+      <div class="menu-item"><div><div class="item-name">Veg Maggi</div></div><div class="item-price">₹65</div></div>
+      <div class="menu-item"><div><div class="item-name">Schezwan Maggi</div></div><div class="item-price">₹75</div></div>
+      <div class="menu-item"><div><div class="item-name">Pav Bhaji Maggi</div></div><div class="item-price">₹85</div></div>
+      <div class="menu-item"><div><div class="item-name">Rajma Masala Maggi</div></div><div class="item-price">₹85</div></div>
+      <div class="menu-item"><div><div class="item-name">Pani Puri Maggi</div></div><div class="item-price">₹100</div></div>
+      <div class="menu-item"><div><div class="item-name">Veg Cheese Maggi</div></div><div class="item-price">₹110</div></div>
+      <div class="menu-item"><div><div class="item-name">Paneer Cheese Maggi</div></div><div class="item-price">₹125</div></div>
+      <div class="menu-item"><div><div class="item-name">Fully Loaded Maggi</div></div><div class="item-price">₹150</div></div>
+      <div class="menu-item"><div><div class="item-name">Baked Cheese Maggi</div></div><div class="item-price">₹170</div></div>
+    </div>
+    <p class="menu-note">Extra Cheese ₹30</p>
+  </div>
+
+  <!-- PASTA -->
+  <div class="cat-block visible reveal" data-cat="pasta">
+    <h3 class="cat-block-title">🍝 Pasta</h3>
+    <div class="menu-grid-2col">
+      <div class="menu-item"><div><div class="item-name">Alfredo (White Sauce) Pasta</div></div><div class="item-price">₹225</div></div>
+      <div class="menu-item"><div><div class="item-name">Red / Marinara Sauce Pasta</div></div><div class="item-price">₹235</div></div>
+      <div class="menu-item"><div><div class="item-name">Indian Style Pasta</div></div><div class="item-price">₹235</div></div>
+      <div class="menu-item"><div><div class="item-name">Pink Sauce Pasta</div></div><div class="item-price">₹250</div></div>
+      <div class="menu-item"><div><div class="item-name">Mac & Cheese Pasta (Macaroni)</div></div><div class="item-price">₹280</div></div>
+    </div>
+    <p class="menu-note">Extra Cheese ₹30</p>
+  </div>
+
+  <!-- MOMOS -->
+  <div class="cat-block visible reveal" data-cat="momos">
+    <h3 class="cat-block-title">🥟 Momos (Fried / Steam)</h3>
+    <div class="menu-grid-2col">
+      <div class="menu-item"><div><div class="item-name">Simply Veg Momos</div></div><div class="item-price">₹150</div></div>
+      <div class="menu-item"><div><div class="item-name">Veg Cheese Momos</div></div><div class="item-price">₹200</div></div>
+      <div class="menu-item"><div><div class="item-name">Simply Paneer Momos</div></div><div class="item-price">₹220</div></div>
+      <div class="menu-item"><div><div class="item-name">3C (Cheese, Corn, Capsicum) Momos</div></div><div class="item-price">₹220</div></div>
+      <div class="menu-item"><div><div class="item-name">Paneer Tikka Momos</div></div><div class="item-price">₹250</div></div>
+      <div class="menu-item"><div><div class="item-name">365 Combo Momos</div></div><div class="item-price">₹300</div></div>
+      <div class="menu-item"><div><div class="item-name">Baked Momos Cheese</div></div><div class="item-price">₹315</div></div>
+    </div>
+  </div>
+
+  <!-- GARLIC BREAD -->
+  <div class="cat-block visible reveal" data-cat="garlic">
+    <h3 class="cat-block-title">🧄 Garlic Breads</h3>
+    <div class="menu-grid-2col">
+      <div class="menu-item"><div><div class="item-name">Garlic Bread</div></div><div class="item-price">₹100</div></div>
+      <div class="menu-item"><div><div class="item-name">Schezwan Garlic Bread</div></div><div class="item-price">₹110</div></div>
+      <div class="menu-item"><div><div class="item-name">Cheese Garlic Bread</div></div><div class="item-price">₹150</div></div>
+      <div class="menu-item"><div><div class="item-name">Golden Corn Garlic Bread</div></div><div class="item-price">₹175</div></div>
+      <div class="menu-item"><div><div class="item-name">Jalapeno Garlic Bread</div></div><div class="item-price">₹185</div></div>
+      <div class="menu-item"><div><div class="item-name">Olive Garlic Bread</div></div><div class="item-price">₹200</div></div>
+    </div>
+    <p class="menu-note">Extra Cheese ₹30</p>
+  </div>
+
+  <!-- FRIES & SNACKS -->
+  <div class="cat-block visible reveal" data-cat="fries">
+    <h3 class="cat-block-title">🍟 Fries</h3>
+    <div class="menu-grid-2col">
+      <div class="menu-item"><div><div class="item-name">French Fries</div></div><div class="item-price">₹100</div></div>
+      <div class="menu-item"><div><div class="item-name">Peri Peri Fries</div></div><div class="item-price">₹125</div></div>
+      <div class="menu-item"><div><div class="item-name">Mayo Fries</div></div><div class="item-price">₹135</div></div>
+      <div class="menu-item"><div><div class="item-name">Schezwan Fries</div></div><div class="item-price">₹150</div></div>
+      <div class="menu-item"><div><div class="item-name">Peri Peri Mayo Fries</div></div><div class="item-price">₹165</div></div>
+      <div class="menu-item"><div><div class="item-name">Cocktail Fries</div></div><div class="item-price">₹175</div></div>
+      <div class="menu-item"><div><div class="item-name">Cheese Fries</div></div><div class="item-price">₹185</div></div>
+      <div class="menu-item"><div><div class="item-name">Barbeque Fries</div></div><div class="item-price">₹200</div></div>
+      <div class="menu-item"><div><div class="item-name">Chocolate Fries</div></div><div class="item-price">₹210</div></div>
+      <div class="menu-item"><div><div class="item-name">Fully Loaded Fries</div></div><div class="item-price">₹225</div></div>
+    </div>
+    <p class="menu-note">Extra Mayo ₹15 · Cheese Dip ₹30</p>
+  </div>
+
+  <!-- SNACKS -->
+  <div class="cat-block visible reveal" data-cat="snacks">
+    <h3 class="cat-block-title">🍿 Nuggets</h3>
+    <div class="menu-grid-2col">
+      <div class="menu-item"><div><div class="item-name">Pizza Triangle Stuff (6pcs)</div></div><div class="item-price">₹100</div></div>
+      <div class="menu-item"><div><div class="item-name">Cheese Corn Triangle Stuff (6pcs)</div></div><div class="item-price">₹110</div></div>
+      <div class="menu-item"><div><div class="item-name">Potato Smileys (6pcs)</div></div><div class="item-price">₹125</div></div>
+      <div class="menu-item"><div><div class="item-name">Potato Chilli Garlic Shots (15pcs)</div></div><div class="item-price">₹150</div></div>
+      <div class="menu-item"><div><div class="item-name">Cheese Potato Shots (8pcs)</div></div><div class="item-price">₹175</div></div>
+    </div>
+
+    <h3 class="cat-block-title" style="margin-top:2rem;">🫕 Nachos</h3>
+    <div class="menu-grid-2col">
+      <div class="menu-item"><div><div class="item-name">Cheese Nachos</div></div><div class="item-price">₹150</div></div>
+      <div class="menu-item"><div><div class="item-name">Peri Peri Nachos</div></div><div class="item-price">₹150</div></div>
+      <div class="menu-item"><div><div class="item-name">Jalapeno Nachos</div></div><div class="item-price">₹150</div></div>
+      <div class="menu-item"><div><div class="item-name">Barbeque Nachos</div></div><div class="item-price">₹150</div></div>
+    </div>
+    <p class="menu-note">Cheese Dip ₹30</p>
+
+    <h3 class="cat-block-title" style="margin-top:2rem;">🥣 Bhel</h3>
+    <div class="menu-grid-2col">
+      <div class="menu-item"><div><div class="item-name">Chinese Bhel</div></div><div class="item-price">₹100</div></div>
+      <div class="menu-item"><div><div class="item-name">Nachos Bhel</div></div><div class="item-price">₹125</div></div>
+    </div>
+    <p class="menu-note">Cheese Dip ₹30</p>
+
+    <h3 class="cat-block-title" style="margin-top:2rem;">🥗 Soups & Salad</h3>
+    <div class="menu-grid-2col">
+      <div class="menu-item"><div><div class="item-name">Tomato Soup</div></div><div class="item-price">₹85</div></div>
+      <div class="menu-item"><div><div class="item-name">Tomato Coriander Shorba</div></div><div class="item-price">₹100</div></div>
+      <div class="menu-item"><div><div class="item-name">Pumpkin Soup</div></div><div class="item-price">₹110</div></div>
+      <div class="menu-item"><div><div class="item-name">Vegetable Soup</div></div><div class="item-price">₹125</div></div>
+      <div class="menu-item"><div><div class="item-name">Vegetable Salad</div></div><div class="item-price">₹135</div></div>
+      <div class="menu-item"><div><div class="item-name">Fruit Salad</div></div><div class="item-price">₹160</div></div>
+      <div class="menu-item"><div><div class="item-name">Sprouts Salad</div></div><div class="item-price">₹170</div></div>
+      <div class="menu-item"><div><div class="item-name">Herb Tossed Mushroom</div></div><div class="item-price">₹225</div></div>
+      <div class="menu-item"><div><div class="item-name">Garlic Sauté Veggies Salad</div></div><div class="item-price">₹225</div></div>
+    </div>
+  </div>
+
+  <!-- CAKES -->
+  <div class="cat-block visible reveal" data-cat="cakes">
+    <h3 class="cat-block-title">🎂 Cakes</h3>
+    <div class="menu-grid-2col">
+      <div class="menu-item"><div><div class="item-name">Black Forest</div></div><div class="item-price">₹300</div></div>
+      <div class="menu-item"><div><div class="item-name">Pineapple Cake</div></div><div class="item-price">₹300</div></div>
+      <div class="menu-item"><div><div class="item-name">Chocolate Cake</div></div><div class="item-price">₹300</div></div>
+      <div class="menu-item"><div><div class="item-name">Dark Truffle Cake</div></div><div class="item-price">₹300</div></div>
+      <div class="menu-item"><div><div class="item-name">Vanilla Cake</div></div><div class="item-price">₹300</div></div>
+      <div class="menu-item"><div><div class="item-name">White Forest</div></div><div class="item-price">₹300</div></div>
+      <div class="menu-item"><div><div class="item-name">Butter Scotch Cake</div></div><div class="item-price">₹350</div></div>
+      <div class="menu-item"><div><div class="item-name">Belgium Cake</div></div><div class="item-price">₹350</div></div>
+      <div class="menu-item"><div><div class="item-name">Dutch Truffe Cake</div></div><div class="item-price">₹350</div></div>
+      <div class="menu-item"><div><div class="item-name">Blueberry Cake</div></div><div class="item-price">₹350</div></div>
+      <div class="menu-item"><div><div class="item-name">Red Velvet Cake</div></div><div class="item-price">₹400</div></div>
+      <div class="menu-item"><div><div class="item-name">Mixed Fruit Cake</div></div><div class="item-price">₹400</div></div>
+      <div class="menu-item"><div><div class="item-name">Choco Oreo Coffee Mocha</div></div><div class="item-price">₹400</div></div>
+      <div class="menu-item"><div><div class="item-name">Red Velvet Cheese Cake</div></div><div class="item-price">₹480</div></div>
+      <div class="menu-item"><div><div class="item-name">Rasmalai Cake</div></div><div class="item-price">₹550</div></div>
+    </div>
+  </div>
+
+  <!-- DESSERTS -->
+  <div class="cat-block visible reveal" data-cat="desserts">
+    <h3 class="cat-block-title">🧁 Cup Cakes</h3>
+    <div class="menu-grid-2col">
+      <div class="menu-item"><div><div class="item-name">Chocolate</div></div><div class="item-price">₹60</div></div>
+      <div class="menu-item"><div><div class="item-name">Blueberry</div></div><div class="item-price">₹70</div></div>
+      <div class="menu-item"><div><div class="item-name">Strawberry</div></div><div class="item-price">₹70</div></div>
+      <div class="menu-item"><div><div class="item-name">Red Velvet Nutella</div></div><div class="item-price">₹80</div></div>
+    </div>
+
+    <h3 class="cat-block-title" style="margin-top:2rem;">🫙 Jar Cakes</h3>
+    <div class="menu-grid-2col">
+      <div class="menu-item"><div><div class="item-name">Chocolate</div></div><div class="item-price">₹180</div></div>
+      <div class="menu-item"><div><div class="item-name">Dark Truffle</div></div><div class="item-price">₹190</div></div>
+      <div class="menu-item"><div><div class="item-name">Gulab Jamun</div></div><div class="item-price">₹220</div></div>
+      <div class="menu-item"><div><div class="item-name">Rasmalai</div></div><div class="item-price">₹220</div></div>
+      <div class="menu-item"><div><div class="item-name">Strawberry</div></div><div class="item-price">₹240</div></div>
+      <div class="menu-item"><div><div class="item-name">Blueberry</div></div><div class="item-price">₹240</div></div>
+      <div class="menu-item"><div><div class="item-name">Red Velvet Nutella</div></div><div class="item-price">₹250</div></div>
+    </div>
+
+    <h3 class="cat-block-title" style="margin-top:2rem;">🍫 Brownie</h3>
+    <div class="menu-grid-2col">
+      <div class="menu-item"><div><div class="item-name">Chocolate Brownie</div></div><div class="item-price">₹100</div></div>
+      <div class="menu-item"><div><div class="item-name">Chocolate Brownie with Vanilla Ice Cream</div></div><div class="item-price">₹140</div></div>
+      <div class="menu-item"><div><div class="item-name">Chocolate Brownie with Strawberry Ice Cream</div></div><div class="item-price">₹140</div></div>
+      <div class="menu-item"><div><div class="item-name">Chocolate Brownie Sizzlers</div></div><div class="item-price">₹160</div></div>
+      <div class="menu-item"><div><div class="item-name">Brownie with Vanilla Ice Cream Sizzlers</div></div><div class="item-price">₹180</div></div>
+      <div class="menu-item"><div><div class="item-name">Brownie with Strawberry Ice Cream Sizzlers</div></div><div class="item-price">₹180</div></div>
+    </div>
+
+    <h3 class="cat-block-title" style="margin-top:2rem;">🥞 Pancake</h3>
+    <div class="menu-grid-2col">
+      <div class="menu-item"><div><div class="item-name">Classic Pancake</div></div><div class="item-price">₹250</div></div>
+      <div class="menu-item"><div><div class="item-name">Banana Pancake</div></div><div class="item-price">₹265</div></div>
+      <div class="menu-item"><div><div class="item-name">Dark Chocolate Pancake</div></div><div class="item-price">₹300</div></div>
+      <div class="menu-item"><div><div class="item-name">Season Pancake</div></div><div class="item-price">₹320</div></div>
+      <div class="menu-item"><div><div class="item-name">White Chocolate Pancake</div></div><div class="item-price">₹325</div></div>
+      <div class="menu-item"><div><div class="item-name">Nutella Pancake</div></div><div class="item-price">₹350</div></div>
+    </div>
+
+    <h3 class="cat-block-title" style="margin-top:2rem;">🍨 Ice Cream (2 Scoop)</h3>
+    <div class="menu-grid-2col">
+      <div class="menu-item"><div><div class="item-name">Vanilla</div></div><div class="item-price">₹60</div></div>
+      <div class="menu-item"><div><div class="item-name">Strawberry</div></div><div class="item-price">₹65</div></div>
+      <div class="menu-item"><div><div class="item-name">Chocolate</div></div><div class="item-price">₹145</div></div>
+    </div>
+  </div>
+
+  <!-- BEVERAGES -->
+  <div class="cat-block visible reveal" data-cat="beverages">
+    <h3 class="cat-block-title">☕ Hot Beverages</h3>
+    <div class="menu-grid-2col">
+      <div class="menu-item"><div><div class="item-name">Tea</div></div><div class="item-price">₹25</div></div>
+      <div class="menu-item"><div><div class="item-name">Adrak Chai</div></div><div class="item-price">₹32</div></div>
+      <div class="menu-item"><div><div class="item-name">Black Coffee</div></div><div class="item-price">₹38</div></div>
+      <div class="menu-item"><div><div class="item-name">Elaichi Chai</div></div><div class="item-price">₹38</div></div>
+      <div class="menu-item"><div><div class="item-name">Green Tea</div></div><div class="item-price">₹38</div></div>
+      <div class="menu-item"><div><div class="item-name">Hibiscus Tea</div></div><div class="item-price">₹44</div></div>
+      <div class="menu-item"><div><div class="item-name">Papaya Green Tea</div></div><div class="item-price">₹50</div></div>
+      <div class="menu-item"><div><div class="item-name">Oolong Tea</div></div><div class="item-price">₹50</div></div>
+      <div class="menu-item"><div><div class="item-name">Lemon Tea with Honey</div></div><div class="item-price">₹50</div></div>
+      <div class="menu-item"><div><div class="item-name">Hot Coffee</div></div><div class="item-price">₹50</div></div>
+      <div class="menu-item"><div><div class="item-name">Black Coffee with Honey</div></div><div class="item-price">₹57</div></div>
+      <div class="menu-item"><div><div class="item-name">Pineapple Tea</div></div><div class="item-price">₹63</div></div>
+      <div class="menu-item"><div><div class="item-name">Hot Chocolate Coffee</div></div><div class="item-price">₹82</div></div>
+      <div class="menu-item"><div><div class="item-name">Iced Tea</div></div><div class="item-price">₹82</div></div>
+      <div class="menu-item"><div><div class="item-name">Green Ice Tea</div></div><div class="item-price">₹82</div></div>
+      <div class="menu-item"><div><div class="item-name">White Tea (Organic)</div></div><div class="item-price">₹126</div></div>
+    </div>
+
+    <h3 class="cat-block-title" style="margin-top:2rem;">🍹 Mocktail</h3>
+    <div class="menu-grid-2col">
+      <div class="menu-item"><div><div class="item-name">Fresh Lime Water</div></div><div class="item-price">₹50</div></div>
+      <div class="menu-item"><div><div class="item-name">Fresh Lime Soda</div></div><div class="item-price">₹60</div></div>
+      <div class="menu-item"><div><div class="item-name">Virgin Mojito</div></div><div class="item-price">₹100</div></div>
+      <div class="menu-item"><div><div class="item-name">Blue Curacao</div></div><div class="item-price">₹110</div></div>
+      <div class="menu-item"><div><div class="item-name">Orange Mojito</div></div><div class="item-price">₹120</div></div>
+      <div class="menu-item"><div><div class="item-name">Watermelon Mojito</div></div><div class="item-price">₹150</div></div>
+      <div class="menu-item"><div><div class="item-name">Love Bliss</div></div><div class="item-price">₹160</div></div>
+      <div class="menu-item"><div><div class="item-name">Tri Colour</div></div><div class="item-price">₹185</div></div>
+      <div class="menu-item"><div><div class="item-name">Fruit Punch</div></div><div class="item-price">₹220</div></div>
+      <div class="menu-item"><div><div class="item-name">365 Punch</div></div><div class="item-price">₹250</div></div>
+    </div>
+
+    <h3 class="cat-block-title" style="margin-top:2rem;">🥤 Milk Shakes</h3>
+    <div class="menu-grid-2col">
+      <div class="menu-item"><div><div class="item-name">Banana Shake</div></div><div class="item-price">₹125</div></div>
+      <div class="menu-item"><div><div class="item-name">Cold Coffee</div></div><div class="item-price">₹125</div></div>
+      <div class="menu-item"><div><div class="item-name">Cold Coffee with Ice Cream</div></div><div class="item-price">₹150</div></div>
+      <div class="menu-item"><div><div class="item-name">Chocolate Shake</div></div><div class="item-price">₹150</div></div>
+      <div class="menu-item"><div><div class="item-name">Dairy Milk Shake</div></div><div class="item-price">₹160</div></div>
+      <div class="menu-item"><div><div class="item-name">Oreo Shake</div></div><div class="item-price">₹160</div></div>
+      <div class="menu-item"><div><div class="item-name">Strawberry Shake</div></div><div class="item-price">₹165</div></div>
+      <div class="menu-item"><div><div class="item-name">Kitkat Shake</div></div><div class="item-price">₹180</div></div>
+      <div class="menu-item"><div><div class="item-name">Oreo Kitkat Shake</div></div><div class="item-price">₹200</div></div>
+      <div class="menu-item"><div><div class="item-name">Nutella Shake</div></div><div class="item-price">₹220</div></div>
+      <div class="menu-item"><div><div class="item-name">Seasonal Shake</div></div><div class="item-price">—</div></div>
+    </div>
+
+    <h3 class="cat-block-title" style="margin-top:2rem;">🍊 Fresh Juices</h3>
+    <div class="menu-grid-2col">
+      <div class="menu-item"><div><div class="item-name">Orange Juice</div></div><div class="item-price">₹110</div></div>
+      <div class="menu-item"><div><div class="item-name">Pineapple Juice</div></div><div class="item-price">₹125</div></div>
+      <div class="menu-item"><div><div class="item-name">Watermelon Juice</div></div><div class="item-price">₹135</div></div>
+    </div>
+
+    <h3 class="cat-block-title" style="margin-top:2rem;">🥤 Soft Drinks</h3>
+    <div class="menu-grid-2col">
+      <div class="menu-item"><div><div class="item-name">Mineral Water Small / Big</div></div><div class="item-price">₹10/20</div></div>
+      <div class="menu-item"><div><div class="item-name">Thumps Up 250ml / 500ml</div></div><div class="item-price">₹25/50</div></div>
+      <div class="menu-item"><div><div class="item-name">Sprite 250ml / 500ml</div></div><div class="item-price">₹25/50</div></div>
+      <div class="menu-item"><div><div class="item-name">Red Bull</div></div><div class="item-price">₹150</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about-section">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <span class="sec-eyebrow">Who We Are</span>
+      <h2 class="sec-title">Meet. Greet.<br>Eat.</h2>
+      <p>365 Cafe &amp; Bistro is Bhayandar's favourite hangout — a vibrant, street-café-style space where food meets fun every single day of the year.</p>
+      <p>We serve an enormous variety of 100% vegetarian food across sandwiches, pizzas, burgers, momos, cakes, shakes, and much more — all made fresh and loaded with flavour.</p>
+      <div class="about-stats">
+        <div class="stat-box"><strong>100%</strong><span>Pure Veg</span></div>
+        <div class="stat-box"><strong>365</strong><span>Days Open</span></div>
+        <div class="stat-box"><strong>150+</strong><span>Menu Items</span></div>
+      </div>
+    </div>
+    <div class="about-right reveal">
+      <div class="info-card full">
+        <i class="fas fa-map-marker-alt"></i>
+        <h4>Address</h4>
+        <p>Shop No. 6, Dharti Residency, 150 Feet Rd,<br>Near Shree Nidhi Hotel, Bhayandar (W),<br>Mumbai – Mira Bhayandar, Maharashtra 401101</p>
+      </div>
+      <div class="info-card">
+        <i class="fas fa-phone"></i>
+        <h4>Call Us</h4>
+        <p><a href="tel:08879135264">08879135264</a></p>
+      </div>
+      <div class="info-card">
+        <i class="fas fa-clock"></i>
+        <h4>Hours</h4>
+        <p>Open All Year Round<br>7 Days a Week</p>
+      </div>
+      <div class="info-card">
+        <i class="fab fa-instagram"></i>
+        <h4>Find Us Online</h4>
+        <p><a href="#">@365cafebistro</a></p>
+      </div>
+      <div class="info-card">
+        <i class="fas fa-star"></i>
+        <h4>Order Online</h4>
+        <p>Available on <a href="https://www.zomato.com/mumbai/365-cafe-bistro-1-bhayandar" target="_blank">Zomato</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOOGLE MAP -->
+<section class="map-section">
+  <div class="map-header">
+    <span class="sec-eyebrow">Find Us</span>
+    <h2 class="sec-title">Visit Us in Bhayandar</h2>
+    <p class="map-address"><i class="fas fa-map-marker-alt"></i> Shop No. 6, Dharti Residency, 150 Feet Rd, Near Shree Nidhi Hotel, Bhayandar (W), Mumbai – 401101</p>
+  </div>
+  <div class="map-wrap">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3767.0!2d72.8485!3d19.3024!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b10c4f2e5555%3A0x6e0!2s365+Cafe+%26+Bistro%2C+Dharti+Residency%2C+150+Feet+Rd%2C+Bhayandar+West%2C+Maharashtra+401101!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+      width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade" title="365 Cafe & Bistro Location">
+    </iframe>
+    <div class="map-overlay-card">
+      <div class="moc-logo">365 <span>Cafe &amp; Bistro</span></div>
+      <div class="moc-row"><i class="fas fa-map-marker-alt"></i><span>Bhayandar West, Mumbai 401101</span></div>
+      <div class="moc-row"><i class="fas fa-phone"></i><a href="tel:08879135264">08879135264</a></div>
+      <div class="moc-row"><i class="fas fa-leaf"></i><span>100% Pure Vegetarian</span></div>
+      <a href="https://maps.google.com/?q=365+Cafe+Bistro+Dharti+Residency+150+Feet+Rd+Bhayandar+West+Mumbai" target="_blank" class="moc-btn">
+        <i class="fas fa-directions"></i> Get Directions
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="sec-head">
+    <span class="sec-eyebrow">Get in Touch</span>
+    <h2 class="sec-title">Reserve or Enquire</h2>
+  </div>
+  <div class="contact-grid">
+    <form class="contact-form" id="orderForm">
+      <input type="text" placeholder="Your Name" required>
+      <input type="tel" placeholder="Phone Number" required>
+      <select>
+        <option value="" disabled selected>Purpose</option>
+        <option>Table Reservation</option>
+        <option>Bulk / Catering Order</option>
+        <option>Birthday / Event Cake</option>
+        <option>General Enquiry</option>
+      </select>
+      <textarea rows="4" placeholder="Tell us more..."></textarea>
+      <button type="submit" class="btn-black">Send Message</button>
+    </form>
+    <div class="contact-info">
+      <div class="ci-row">
+        <i class="fas fa-map-marker-alt"></i>
+        <div>
+          <h4>Address</h4>
+          <p>Shop No. 6, Dharti Residency, 150 Feet Rd, Near Shree Nidhi Hotel, Bhayandar (W), Mumbai – Maharashtra 401101</p>
+        </div>
+      </div>
+      <div class="ci-row">
+        <i class="fas fa-phone"></i>
+        <div>
+          <h4>Call / WhatsApp</h4>
+          <a href="tel:08879135264">08879135264</a>
+        </div>
+      </div>
+      <div class="ci-row">
+        <i class="fas fa-motorcycle"></i>
+        <div>
+          <h4>Order Online</h4>
+          <a href="https://www.zomato.com/mumbai/365-cafe-bistro-1-bhayandar" target="_blank">Order on Zomato →</a>
+        </div>
+      </div>
+      <div class="ci-row">
+        <i class="fas fa-leaf"></i>
+        <div>
+          <h4>Dietary</h4>
+          <p>100% Pure Vegetarian Menu</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><span>365</span> Cafe &amp; Bistro</div>
+  <p>&copy; 2024 365 Cafe &amp; Bistro · Meet. Greet. Eat.</p>
+  <div class="social-links">
+    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://www.zomato.com/mumbai/365-cafe-bistro-1-bhayandar" aria-label="Zomato" target="_blank"><i class="fas fa-utensils"></i></a>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i> Message sent! We'll get back to you soon.</div>
+
+<script>
+// Mobile menu
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    navLinks.classList.remove('open');
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t) t.scrollIntoView({behavior:'smooth'});
+  });
+});
+
+// Category filter
+const pills = document.querySelectorAll('.cat-pill');
+const blocks = document.querySelectorAll('.cat-block');
+
+pills.forEach(pill => {
+  pill.addEventListener('click', () => {
+    pills.forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    const cat = pill.dataset.cat;
+    blocks.forEach(b => {
+      if(cat === 'all' || b.dataset.cat === cat) {
+        b.classList.add('visible');
+      } else {
+        b.classList.remove('visible');
+      }
+    });
+  });
+});
+
+// Form submit
+document.getElementById('orderForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  e.target.reset();
+  setTimeout(() => toast.classList.remove('show'), 4000);
+});
+
+// Floating food emojis background
+const foods = ['🍕','🥪','🍔','🎂','🥤','🥟','🍜','🌯','🍟','☕','🧁','🍫','🥞','🍹','🧀','🫙'];
+const hero = document.getElementById('home');
+function spawnFood() {
+  const el = document.createElement('div');
+  el.className = 'food-float';
+  el.textContent = foods[Math.floor(Math.random() * foods.length)];
+  const size = 1.8 + Math.random() * 2;
+  const left = Math.random() * 85;
+  const dur  = 10 + Math.random() * 14;
+  const delay= Math.random() * 3;
+  el.style.cssText = `left:${left}%;bottom:-80px;font-size:${size}rem;animation-duration:${dur}s;animation-delay:${delay}s;opacity:0;`;
+  hero.appendChild(el);
+  setTimeout(() => el.remove(), (dur + delay + 1) * 1000);
+}
+// Spawn initial batch then keep going
+for(let i=0;i<14;i++) spawnFood();
+setInterval(spawnFood, 1400);
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if(entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('vis'), i * 80);
+      obs.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.08});
+revealEls.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
